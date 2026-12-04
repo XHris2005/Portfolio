@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christopher | Freelance Flier</title>
+    <style>
+        :root {
+            --bg: #0a0e14;
+            --panel: #111823;
+            --border: #1f2a3a;
+            --text: #e6edf7;
+            --muted: #8a99ae;
+            --accent: #3ddc97;
+            --mono: "JetBrains Mono", "Fira Code", ui-monospace, Consolas, monospace;
+            --s: 1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            background: #04070b;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* The stage scales the poster to fit any screen; .board is always 1080x1350 */
+        .stage {
+            width: calc(1080px * var(--s));
+            height: calc(1350px * var(--s));
+        }
+
+        .board {
+            position: relative;
+            width: 1080px;
+            height: 1350px;
+            transform: scale(var(--s));
+            transform-origin: top left;
+            overflow: hidden;
+            padding: 72px 76px;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 80% 45% at 80% 0%, rgba(61, 220, 151, 0.22), transparent 70%),
+                radial-gradient(ellipse 70% 40% at 0% 100%, rgba(61, 220, 151, 0.12), transparent 70%),
+                linear-gradient(rgba(61, 220, 151, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(61, 220, 151, 0.05) 1px, transparent 1px);
+            background-size: auto, auto, 54px 54px, 54px 54px;
+        }
+
+        .mono {
+            font-family: var(--mono);
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        /* Top bar */
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--mono);
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .avail {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--mono);
+            font-size: 22px;
+            color: var(--accent);
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(61, 220, 151, 0.4);
+            background: rgba(61, 220, 151, 0.08);
+        }
+
+        .avail i {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 14px var(--accent);
+        }
+
+        /* Headline */
+        .hero {
+            margin-top: 70px;
+        }
+
+        .kicker {
+            font-family: var(--mono);
+            font-size: 26px;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+        }
+
+        h1 {
+            margin-top: 22px;
+            font-size: 104px;
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            font-weight: 800;
+        }
+
+        h1 .hl {
+            color: var(--accent);
+            text-shadow: 0 0 40px rgba(61, 220, 151, 0.35);
+        }
+
+        .sub {
+            margin-top: 28px;
+            font-size: 32px;
+            line-height: 1.45;
+            color: var(--muted);
+            max-width: 880px;
+        }
+
+        /* Services */
+        .services {
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .svc {
+            padding: 28px 26px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            background: linear-gradient(160deg, rgba(61, 220, 151, 0.09), rgba(17, 24, 35, 0.95) 55%);
+        }
+
+        .svc .ic {
+            font-family: var(--mono);
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .svc h3 {
+            margin-top: 14px;
+            font-size: 30px;
+        }
+
+        .svc p {
+            margin-top: 8px;
+            font-size: 21px;
+            line-height: 1.4;
+            color: var(--muted);
+        }
+
+        /* Proof */
+        .proof {
+            margin-top: 40px;
+        }
+
+        .proof h2 {
+            font-family: var(--mono);
+            font-size: 24px;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .proof ul {
+            list-style: none;
+            margin-top: 18px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .proof li {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 20px 26px;
+            border-radius: 16px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+        }
+
+        .proof .num {
+            font-family: var(--mono);
+            font-size: 30px;
+            font-weight: 800;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--accent);
+        }
+
+        .proof .name {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .proof .desc {
+            font-size: 22px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .proof .live {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 20px;
+            color: var(--accent);
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(61, 220, 151, 0.35);
+            background: rgba(61, 220, 151, 0.08);
+        }
+
+        .proof .live i {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .tech {
+            margin-top: 28px;
+            font-family: var(--mono);
+            font-size: 22px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+
+        .tech span {
+            color: var(--accent);
+            padding: 0 10px;
+        }
+
+        /* Contact panel */
+        .cta {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            padding: 36px 40px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(61, 220, 151, 0.16), rgba(17, 24, 35, 0.95) 60%);
+            border: 1px solid rgba(61, 220, 151, 0.5);
+            box-shadow: 0 0 70px rgba(61, 220, 151, 0.18);
+        }
+
+        .me {
+            flex: none;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            border: 3px solid var(--accent);
+            background: var(--panel);
+            box-shadow: 0 0 30px rgba(61, 220, 151, 0.3);
+            font-family: var(--mono);
+            font-size: 64px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .me img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cta-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cta-text h2 {
+            font-size: 46px;
+            line-height: 1.1;
+        }
+
+        .cta-text ul {
+            list-style: none;
+            margin-top: 16px;
+            display: grid;
+            gap: 8px;
+            font-size: 27px;
+        }
+
+        .cta-text li {
+            display: flex;
+            gap: 14px;
+            align-items: baseline;
+        }
+
+        .cta-text li b {
+            font-family: var(--mono);
+            font-size: 20px;
+            color: var(--accent);
+            width: 108px;
+            flex: none;
+            font-weight: 500;
+        }
+
+        .qr {
+            flex: none;
+            width: 170px;
+            height: 170px;
+            border-radius: 14px;
+            background: #fff;
+            padding: 8px;
+        }
+
+        .qr img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage">
+        <div class="board" id="board">
+
+            <div class="top">
+                <div class="logo">&lt;Christopher /&gt;</div>
+                <div class="avail"><i></i> Available for freelance work</div>
+            </div>
+
+            <div class="hero">
+                <div class="kicker">FREELANCE FULL-STACK DEVELOPER</div>
+                <h1>Need a website or app that <span class="hl">actually works?</span></h1>
+                <p class="sub">I design and build fast, secure web platforms, online stores and AI-powered features,
+                    from first idea to a live link you can share.</p>
+            </div>
+
+            <div class="services">
+                <div class="svc">
+                    <div class="ic">&lt;/&gt;</div>
+                    <h3>Web apps</h3>
+                    <p>Custom platforms built around how your business works.</p>
+                </div>
+                <div class="svc">
+                    <div class="ic">[ $ ]</div>
+                    <h3>Online stores</h3>
+                    <p>Payments, products and an admin dashboard you control.</p>
+                </div>
+                <div class="svc">
+                    <div class="ic">{ AI }</div>
+                    <h3>AI features</h3>
+                    <p>Smart search, matching and automation for your product.</p>
+                </div>
+            </div>
+
+            <div class="proof">
+                <h2>LIVE WORK YOU CAN OPEN TODAY</h2>
+                <ul>
+                    <li>
+                        <div class="num">01</div>
+                        <div>
+                            <div class="name">Recova</div>
+                            <div class="desc">AI lost-and-found matching platform</div>
+                        </div>
+                        <div class="live"><i></i> LIVE</div>
+                    </li>
+                    <li>
+                        <div class="num">02</div>
+                        <div>
+                            <div class="name">HomeBasics</div>
+                            <div class="desc">E-commerce with retail, wholesale &amp; member pricing</div>
+                        </div>
+                        <div class="live"><i></i> LIVE</div>
+                    </li>
+                    <li>
+                        <div class="num">03</div>
+                        <div>
+                            <div class="name">Physics Portal</div>
+                            <div class="desc">Role-based result management system</div>
+                        </div>
+                        <div class="live"><i></i> LIVE</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tech">
+                React<span>·</span>Node.js<span>·</span>Firebase<span>·</span>Supabase<span>·</span>Paystack</div>
+
+            <div class="cta" style="margin-top: 36px;">
+                <div class="me">
+                    <!-- Optional: put a clear photo of yourself at public/me.jpg. If it is missing, the letter C shows instead. -->
+                    <img src="/me.jpg" alt="" onerror="this.remove()" />
+                    <span id="initial">C</span>
+                </div>
+
+                <div class="cta-text">
+                    <h2>Let&rsquo;s build yours.</h2>
+                    <ul>
+                        <li><b>EMAIL</b> ezeonyebuchi260@gmail.com</li>
+                        <li><b>WHATSAPP</b> +234 XXX XXX XXXX</li>
+                        <li><b>PORTFOLIO</b> christopherezeportfolio.netlify.app</li>
+                    </ul>
+                </div>
+
+                <!-- Optional: a QR code image of your portfolio link at public/qr.png. Hidden automatically if missing. -->
+                <div class="qr" id="qr"><img src="/qr.png" alt="" onerror="document.getElementById('qr').remove()" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Hide the letter if the photo loads
+        const photo = document.querySelector(".me img");
+        const initial = document.getElementById("initial");
+        if (photo) {
+            photo.addEventListener("load", () => initial && initial.remove());
+        }
+
+        // Scale the poster to fit the screen
+        function fit() {
+            const s = Math.min(window.innerWidth / 1080, 1);
+            document.documentElement.style.setProperty("--s", s);
+        }
+        fit();
+        window.addEventListener("resize", fit);
+    </script>
+</body>
+
+</html>

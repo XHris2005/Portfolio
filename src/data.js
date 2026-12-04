@@ -4,7 +4,7 @@ export const profile = {
   title: "Full-Stack Developer",
   tagline:
     "I build web platforms and AI-powered tools. Final-year Electronic and Computer Technology student at the University of Calabar, open to internships and freelance projects.",
-  email: "you@example.com", // <-- YOUR VALUE
+  email: "ezeonyebuchi260@gmail.com.com", // <-- YOUR VALUE
   github: "https://github.com/XHris2005",
   linkedin: "https://www.linkedin.com/in/eze-christopher-bb5995384?utm_source=share_via&utm_content=profile&utm_medium=member_android", // <-- YOUR VALUE
   cv: "/cv.pdf", // put your CV in /public
